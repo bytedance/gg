@@ -670,8 +670,8 @@ func (i *intersperseIter[T]) Next(n int) []T {
 		if len(elems) != 0 {
 			nNext = len(elems)*2 - 1
 		}
-		if nNext < n && hasNext(i.i) {
-			// If number of next elements is less than n, and the iterator is
+		if nNext < tmp && hasNext(i.i) {
+			// If the remaining output budget has room and the iterator is
 			// not exhausted, add a slot for trailing separator.
 			nNext++
 		}

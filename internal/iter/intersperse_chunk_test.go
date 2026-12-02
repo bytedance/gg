@@ -71,3 +71,22 @@ func TestIntersperseChunkedMatchesAllAtOnce(t *testing.T) {
 		}
 	}
 }
+
+// A pending leading separator consumes one slot in the next bounded read.
+func TestIntersperseCountsPendingSeparatorAgainstReadBudget(t *testing.T) {
+	i := Intersperse(9, FromSlice([]int{1, 2, 3, 4}))
+	for step, chunk := range []struct {
+		n    int
+		want []int
+	}{
+		{1, []int{1}},
+		{2, []int{9, 2}},
+		{2, []int{9, 3}},
+		{2, []int{9, 4}},
+		{2, nil},
+	} {
+		if got := i.Next(chunk.n); !reflect.DeepEqual(got, chunk.want) {
+			t.Fatalf("step %d: Next(%d) = %v; want %v", step, chunk.n, got, chunk.want)
+		}
+	}
+}
