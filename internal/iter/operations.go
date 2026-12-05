@@ -69,6 +69,10 @@ func (i *filterMapIter[T1, T2]) Next(n int) []T2 {
 		}
 		for _, v := range vs {
 			if tmp, ok := i.f(v); ok {
+				if n == ALL && next == nil {
+					// Reserve bulk output on the first match; an all-rejected batch stays nil.
+					next = make([]T2, 0, len(vs)/2)
+				}
 				next = append(next, tmp)
 			}
 		}
