@@ -147,12 +147,8 @@ func (i *flatMapIter[T1, T2]) Next(n int) []T2 {
 			// Nothing to flatten.
 			return nil
 		}
-		if len(elemss) == 1 {
-			// No need to flatten.
-			return elemss[0]
-		}
 
-		// Flatten the matrix.
+		// Copy even a single result: the mapper may return a caller-owned slice.
 		next := make([]T2, nNext)
 		ptr := 0
 		for _, s := range elemss {
