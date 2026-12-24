@@ -383,7 +383,7 @@ func toString(a any) (string, error) {
 		case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr:
 			return strconv.FormatUint(reflect.ValueOf(a).Uint(), 10), nil
 		case reflect.Float32, reflect.Float64:
-			return strconv.FormatFloat(reflect.ValueOf(a).Float(), 'f', -1, 64), nil
+			return strconv.FormatFloat(reflect.ValueOf(a).Float(), 'f', -1, rt.Bits()), nil
 		case reflect.String:
 			return reflect.ValueOf(a).String(), nil
 		case reflect.Slice:
