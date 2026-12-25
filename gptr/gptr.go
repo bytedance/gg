@@ -37,7 +37,7 @@ import (
 
 // Of returns a pointer that points to equivalent value of value v.
 // (T → *T).
-// It is useful when you want to "convert" a unaddressable value to pointer.
+// It is useful when you want to "convert" an unaddressable value to pointer.
 //
 // If you need to assign the address of a literal to a pointer:
 //
@@ -144,7 +144,7 @@ func IsNilOrZero[T comparable](p *T) bool {
 	return p == nil || gvalue.IsZero(*p)
 }
 
-// Clone returns a shallow copy of the slice.
+// Clone returns a shallow copy of the value that the pointer points to.
 // If the given pointer is nil, nil is returned.
 //
 // 💡 HINT: The element is copied using assignment (=), so this is a shallow clone.
@@ -160,7 +160,7 @@ func Clone[T any](p *T) *T {
 	return &clone
 }
 
-// CloneBy is variant of [Clone], it returns a copy of the map.
+// CloneBy is variant of [Clone], it returns a copy of the value that the pointer points to.
 // Element is copied using function f.
 // If the given pointer is nil, nil is returned.
 //
@@ -169,11 +169,11 @@ func CloneBy[T any](p *T, f func(T) T) *T {
 	return Map(p, f)
 }
 
-// Equal returns whether the given pointer x and y are equal.
+// Equal returns whether the given pointers x and y are equal.
 //
-// Pointers x y are equal when either condition is satisfied:
+// Pointers x and y are equal when either condition is satisfied:
 //
-//   - Both x and y is nil (x == nil && y == nil)
+//   - Both x and y are nil (x == nil && y == nil)
 //   - x and y point to same address  (x == y)
 //   - x and y point to same value  (*x == *y)
 //
@@ -199,7 +199,7 @@ func Equal[T comparable](x, y *T) bool {
 
 // EqualTo returns whether the value of pointer p is equal to value v.
 //
-// It a shortcut of "x != nil && *x == y".
+// It is a shortcut of "x != nil && *x == y".
 //
 // 🚀 EXAMPLE:
 //
@@ -213,7 +213,7 @@ func EqualTo[T comparable](p *T, v T) bool {
 
 // Map applies function f to element of pointer p.
 // If p is nil, f will not be called and nil is returned, otherwise,
-// result of f are returned as a new pointer.
+// result of f is returned as a new pointer.
 //
 // 🚀 EXAMPLE:
 //

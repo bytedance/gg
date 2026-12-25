@@ -108,7 +108,7 @@ func (r R[T]) ValueOr(v T) T {
 }
 
 // ValueOrZero returns the internal value of R.
-// Custom value v is returned when the result contains error.
+// Zero value is returned when the result contains error.
 //
 // 💡 HINT: Refer to function [github.com/bytedance/gg/gvalue.Zero]
 // for explanation of zero value.
@@ -134,19 +134,19 @@ func (r R[T]) IsOK() bool {
 	return r.err == nil
 }
 
-// IsErr true when R contains error, otherwise false.
+// IsErr returns true when R contains error, otherwise false.
 func (r R[T]) IsErr() bool {
 	return r.err != nil
 }
 
-// IfOK calls functions f when R contains value.
+// IfOK calls function f when R contains value.
 func (r R[T]) IfOK(f func(T)) {
 	if r.err == nil {
 		f(r.val)
 	}
 }
 
-// IfErr calls functions f when R contains error.
+// IfErr calls function f when R contains error.
 func (r R[T]) IfErr(f func(error)) {
 	if r.err != nil {
 		f(r.err)
@@ -259,7 +259,7 @@ func Then[F, T any](r R[F], f func(F) R[T]) R[T] {
 }
 
 // Option converts result to an optional value (a.k.a. [goption.O]).
-// So user can user methods provided by [goption] package.
+// So users can use methods provided by [goption] package.
 //
 //   - If the R[T] is a value, goption.OK(v) is returned.
 //   - If the R[T] is an error, it will be dropped, and goption.Nil[T]() is returned.

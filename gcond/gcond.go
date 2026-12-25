@@ -19,7 +19,7 @@ package gcond
 // It is used as a replacement of ternary conditional operator (:?) in many other
 // programming languages.
 //
-// ⚠️ WARNING: onTrue and onFalse always be evaluated regardless of the truth
+// ⚠️ WARNING: onTrue and onFalse are always evaluated regardless of the truth
 // of cond. Use [IfLazy], [IfLazyL], and [IfLazyR] if you need lazy evaluation.
 //
 // 🚀 EXAMPLE:
