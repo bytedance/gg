@@ -174,7 +174,7 @@ func (p P[T]) Equal(o P[T]) bool {
 
 // EqualTo returns whether the value of the wrapped pointer is equal to value v.
 //
-// It a shortcut of "p != nil && *p == v".
+// It is a shortcut of "p != nil && *p == v".
 //
 // 🚀 EXAMPLE:
 //
@@ -191,7 +191,7 @@ func (p P[T]) EqualTo(v T) bool {
 
 // Map applies function f to element of the wrapped pointer.
 // If it is nil, f will not be called and nil is returned, otherwise,
-// result of f are returned as a new pointer.
+// result of f is returned as a new pointer.
 //
 // It is the method form of function [Map], the result type R is a method-level
 // type parameter, which is only supported by Go 1.27 generic methods.
